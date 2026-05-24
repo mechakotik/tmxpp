@@ -45,8 +45,8 @@ TEST_F(Base64Test, Layer) {
     EXPECT_EQ(layer2.at(1, 1), 128);
     // Smallest mask applied to tile IDs is ROTATE_HEX120 = 0x10000000, so test
     // values around that.
-    EXPECT_EQ(layer2.at(2, 1), 268435455); // (0x10000000 - 1) & 0x10000000 = 268435455
-    EXPECT_EQ(layer2.at(3, 1), 0);         // (0x10000000) & 0x10000000 = 0
+    EXPECT_EQ(layer2.at(2, 1), 268435455); // (0x10000000 - 1) & ~0x10000000 = 268435455
+    EXPECT_EQ(layer2.at(3, 1), 0);         // (0x10000000) & ~0x10000000 = 0
 
     EXPECT_EQ(layer2.at(2, 0), 3);
     EXPECT_EQ(layer2.flipHorizontal(2, 0), true);

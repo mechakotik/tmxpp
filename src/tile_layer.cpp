@@ -154,10 +154,10 @@ void tmx::TileLayer::parseBase64Data(const std::string& str) {
     for(int y = 0; y < d->height; y++) {
         for(int x = 0; x < d->width; x++) {
             uint32_t value = 0;
-            value |= static_cast<uint8_t>(data[pos]);
-            value |= static_cast<uint8_t>(data[pos + 1]) << 8U;
-            value |= static_cast<uint8_t>(data[pos + 2]) << 16U;
-            value |= static_cast<uint8_t>(data[pos + 3]) << 24U;
+            value |= static_cast<uint32_t>(static_cast<uint8_t>(data[pos]));
+            value |= static_cast<uint32_t>(static_cast<uint8_t>(data[pos + 1])) << 8U;
+            value |= static_cast<uint32_t>(static_cast<uint8_t>(data[pos + 2])) << 16U;
+            value |= static_cast<uint32_t>(static_cast<uint8_t>(data[pos + 3])) << 24U;
             d->data[y][x] = value;
             pos += 4;
         }
