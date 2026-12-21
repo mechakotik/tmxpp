@@ -1,0 +1,18 @@
+#include <gtest/gtest.h>
+#include <tmxpp.hpp>
+
+class ClassTest : public testing::TestWithParam<const char*> {
+protected:
+    ClassTest() { map.parseFromFile(GetParam()); }
+
+    tmx::Map map;
+};
+
+INSTANTIATE_TEST_SUITE_P(TiledVersions, ClassTest, testing::Values("assets/class.tmx", "assets/class_1_9.tmx"));
+
+TEST_P(ClassTest, Map) { EXPECT_EQ(map.className(), "world"); }
+
+TEST_P(ClassTest, Tileset) {
+    ASSERT_EQ(map.tilesets().size(), 1);
+    EXPECT_EQ(map.tilesets()[0].className(), "terrain");
+}

@@ -86,8 +86,8 @@ void tmx::Map::parse(tinyxml2::XMLElement* root) {
     if(root->Attribute("tiledversion") != nullptr) {
         d->tiledVersion = root->Attribute("tiledversion");
     }
-    if(root->Attribute("mapClass") != nullptr) {
-        d->className = root->Attribute("mapClass");
+    if(root->Attribute("class") != nullptr) {
+        d->className = root->Attribute("class");
     }
 
     if(root->Attribute("orientation") != nullptr) {
