@@ -31,3 +31,16 @@ TEST_P(ClassTest, Layer) {
     EXPECT_EQ(map.layers()[0].tileLayer().className(), "ground");
     EXPECT_EQ(map.layers()[1].objectGroup().className(), "spawns");
 }
+
+TEST_P(ClassTest, Object) {
+    ASSERT_EQ(map.layers().size(), 2);
+    ASSERT_EQ(map.layers()[1].type(), tmx::Layer::Type::OBJECT);
+    const std::vector<tmx::Object>& objects = map.layers()[1].objectGroup().objects();
+    ASSERT_EQ(objects.size(), 2);
+    EXPECT_EQ(objects[0].name(), "door");
+    EXPECT_EQ(objects[0].className(), "door");
+
+    // Default value
+    EXPECT_EQ(objects[1].name(), "none");
+    EXPECT_EQ(objects[1].className(), "");
+}
