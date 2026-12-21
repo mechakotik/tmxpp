@@ -56,3 +56,10 @@ TEST_P(ClassTest, ClassProperty) {
     ASSERT_EQ(map.property("empty").type(), tmx::Type::CLASS);
     EXPECT_EQ(map.property("empty").classValue().properties().size(), 0);
 }
+
+TEST_P(ClassTest, PropertyType) {
+    EXPECT_EQ(map.property("spawn").propertyType(), "spawn");
+    EXPECT_EQ(map.property("facing").propertyType(), "direction");
+    EXPECT_EQ(map.property("facing").stringValue(), "north");
+    EXPECT_EQ(map.property("spawn").classValue().property("count").propertyType(), "");
+}

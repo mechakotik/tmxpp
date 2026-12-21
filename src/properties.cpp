@@ -7,11 +7,15 @@
 struct tmx::PropertyValue::Data {
     Type type = Type::EMPTY;
     std::variant<std::string, int, float, bool, Color, Properties> value;
+    // Prevent Clang from warning (-Wextra) about each designated initializer in
+    // parseProperty that omits this field.
+    std::string propertyType{};
 };
 
 __TMXPP_CLASS_HEADER_IMPL__(tmx, PropertyValue)
 
 tmx::Type tmx::PropertyValue::type() const { return d->type; }
+const std::string& tmx::PropertyValue::propertyType() const { return d->propertyType; }
 const std::string& tmx::PropertyValue::stringValue() const { return std::get<std::string>(d->value); }
 int tmx::PropertyValue::intValue() const { return std::get<int>(d->value); }
 float tmx::PropertyValue::floatValue() const { return std::get<float>(d->value); }
@@ -86,6 +90,10 @@ void tmx::Properties::parseProperty(tinyxml2::XMLElement* property) {
         Properties properties;
         properties.parse(property->FirstChildElement("properties"));
         data = {.type = Type::CLASS, .value = properties};
+    }
+
+    if(property->Attribute("propertytype") != nullptr) {
+        data.propertyType = property->Attribute("propertytype");
     }
 
     PropertyValue value;

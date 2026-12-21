@@ -2,6 +2,7 @@
 <map version="1.10" tiledversion="1.12.1" class="world" orientation="orthogonal" renderorder="right-down" width="2" height="2" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="3">
  <properties>
   <property name="empty" type="class" propertytype="spawn"/>
+  <property name="facing" propertytype="direction" value="north"/>
   <property name="spawn" type="class" propertytype="spawn">
    <properties>
     <property name="count" type="int" value="3"/>
