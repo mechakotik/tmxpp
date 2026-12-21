@@ -16,3 +16,10 @@ TEST_P(ClassTest, Tileset) {
     ASSERT_EQ(map.tilesets().size(), 1);
     EXPECT_EQ(map.tilesets()[0].className(), "terrain");
 }
+
+TEST_P(ClassTest, Tile) {
+    ASSERT_EQ(map.tilesets().size(), 1);
+    std::vector<tmx::Tile> tiles = map.tilesets()[0].tiles();
+    ASSERT_EQ(tiles.size(), 1);
+    EXPECT_EQ(tiles[0].className(), "wall");
+}
