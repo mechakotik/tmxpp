@@ -1,7 +1,7 @@
 #include <tinyxml2.h>
 #include <map>
-#include <tmxpp.hpp>
 #include <string>
+#include <tmxpp.hpp>
 #include <variant>
 
 struct tmx::PropertyValue::Data {
@@ -54,14 +54,17 @@ void tmx::Properties::parseProperty(tinyxml2::XMLElement* property) {
     if(property->Attribute("name") == nullptr) {
         throw Exception("Missing property name");
     }
-    if(property->Attribute("value") == nullptr) {
-        throw Exception("Missing property value");
-    }
 
     std::string name = property->Attribute("name");
     std::string type = "string";
     if(property->Attribute("type") != nullptr) {
         type = property->Attribute("type");
+    }
+
+    // Tiled saves class property members in a nested properties element rather
+    // than writing to the "value" attribute of the class.
+    if(type != "class" && property->Attribute("value") == nullptr) {
+        throw Exception("Missing property value");
     }
     PropertyValue::Data data;
 

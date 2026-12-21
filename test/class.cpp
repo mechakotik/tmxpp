@@ -44,3 +44,15 @@ TEST_P(ClassTest, Object) {
     EXPECT_EQ(objects[1].name(), "none");
     EXPECT_EQ(objects[1].className(), "");
 }
+
+TEST_P(ClassTest, ClassProperty) {
+    // Tiled saves the members of a class property in a nested properties element.
+    ASSERT_EQ(map.property("spawn").type(), tmx::Type::CLASS);
+    const tmx::Properties& members = map.property("spawn").classValue();
+    ASSERT_EQ(members.property("count").type(), tmx::Type::INT);
+    EXPECT_EQ(members.property("count").intValue(), 3);
+
+    // Tiled leaves out the nested properties element when no members are set.
+    ASSERT_EQ(map.property("empty").type(), tmx::Type::CLASS);
+    EXPECT_EQ(map.property("empty").classValue().properties().size(), 0);
+}

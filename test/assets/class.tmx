@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <map version="1.10" tiledversion="1.12.1" class="world" orientation="orthogonal" renderorder="right-down" width="2" height="2" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="3">
+ <properties>
+  <property name="empty" type="class" propertytype="spawn"/>
+  <property name="spawn" type="class" propertytype="spawn">
+   <properties>
+    <property name="count" type="int" value="3"/>
+   </properties>
+  </property>
+ </properties>
  <tileset firstgid="1" name="tiles" class="terrain" tilewidth="16" tileheight="16" tilecount="4" columns="2">
   <image source="tiles.png" width="32" height="32"/>
   <tile id="0" type="wall"/>
