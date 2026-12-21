@@ -23,3 +23,11 @@ TEST_P(ClassTest, Tile) {
     ASSERT_EQ(tiles.size(), 1);
     EXPECT_EQ(tiles[0].className(), "wall");
 }
+
+TEST_P(ClassTest, Layer) {
+    ASSERT_EQ(map.layers().size(), 2);
+    ASSERT_EQ(map.layers()[0].type(), tmx::Layer::Type::TILE);
+    ASSERT_EQ(map.layers()[1].type(), tmx::Layer::Type::OBJECT);
+    EXPECT_EQ(map.layers()[0].tileLayer().className(), "ground");
+    EXPECT_EQ(map.layers()[1].objectGroup().className(), "spawns");
+}
