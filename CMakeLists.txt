@@ -84,6 +84,7 @@ if(TMXPP_TEST)
     add_executable(tmxpp-test
             test/base64.cpp
             test/basic.cpp
+            test/class.cpp
             test/external_tileset.cpp
     )
 

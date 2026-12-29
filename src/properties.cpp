@@ -1,17 +1,21 @@
 #include <tinyxml2.h>
 #include <map>
-#include <tmxpp.hpp>
 #include <string>
+#include <tmxpp.hpp>
 #include <variant>
 
 struct tmx::PropertyValue::Data {
     Type type = Type::EMPTY;
     std::variant<std::string, int, float, bool, Color, Properties> value;
+    // Prevent Clang from warning (-Wextra) about each designated initializer in
+    // parseProperty that omits this field.
+    std::string propertyType{};
 };
 
 __TMXPP_CLASS_HEADER_IMPL__(tmx, PropertyValue)
 
 tmx::Type tmx::PropertyValue::type() const { return d->type; }
+const std::string& tmx::PropertyValue::propertyType() const { return d->propertyType; }
 const std::string& tmx::PropertyValue::stringValue() const { return std::get<std::string>(d->value); }
 int tmx::PropertyValue::intValue() const { return std::get<int>(d->value); }
 float tmx::PropertyValue::floatValue() const { return std::get<float>(d->value); }
@@ -54,14 +58,17 @@ void tmx::Properties::parseProperty(tinyxml2::XMLElement* property) {
     if(property->Attribute("name") == nullptr) {
         throw Exception("Missing property name");
     }
-    if(property->Attribute("value") == nullptr) {
-        throw Exception("Missing property value");
-    }
 
     std::string name = property->Attribute("name");
     std::string type = "string";
     if(property->Attribute("type") != nullptr) {
         type = property->Attribute("type");
+    }
+
+    // Tiled saves class property members in a nested properties element rather
+    // than writing to the "value" attribute of the class.
+    if(type != "class" && property->Attribute("value") == nullptr) {
+        throw Exception("Missing property value");
     }
     PropertyValue::Data data;
 
@@ -83,6 +90,10 @@ void tmx::Properties::parseProperty(tinyxml2::XMLElement* property) {
         Properties properties;
         properties.parse(property->FirstChildElement("properties"));
         data = {.type = Type::CLASS, .value = properties};
+    }
+
+    if(property->Attribute("propertytype") != nullptr) {
+        data.propertyType = property->Attribute("propertytype");
     }
 
     PropertyValue value;

@@ -32,8 +32,8 @@ void tmx::internal::AbstractLayer::parse(tinyxml2::XMLElement* root) {
     if(root->Attribute("name") != nullptr) {
         d->name = root->Attribute("name");
     }
-    if(root->Attribute("className") != nullptr) {
-        d->className = root->Attribute("className");
+    if(root->Attribute("class") != nullptr) {
+        d->className = root->Attribute("class");
     }
 
     root->QueryIntAttribute("id", &d->id);

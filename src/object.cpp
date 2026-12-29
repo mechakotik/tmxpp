@@ -90,8 +90,16 @@ void tmx::Object::parse(tinyxml2::XMLElement* root) {
     if(root->Attribute("name") != nullptr) {
         d->name = root->Attribute("name");
     }
-    if(root->Attribute("className") != nullptr) {
-        d->className = root->Attribute("className");
+
+    // Tiled stores an object's class in "type", except when using TMX format
+    // version 1.9, which stores it in "class". Try reading from "class" first,
+    // then "type" if "class" is not present.
+    const char* classAttribute = root->Attribute("class");
+    if(classAttribute == nullptr) {
+        classAttribute = root->Attribute("type");
+    }
+    if(classAttribute != nullptr) {
+        d->className = classAttribute;
     }
 
     root->QueryIntAttribute("id", &d->id);

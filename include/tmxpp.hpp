@@ -144,6 +144,7 @@ public:
     __TMXPP_CLASS_HEADER_DEF__(PropertyValue)
 
     [[nodiscard]] Type type() const;
+    [[nodiscard]] const std::string& propertyType() const;
     [[nodiscard]] const std::string& stringValue() const;
     [[nodiscard]] int intValue() const;
     [[nodiscard]] float floatValue() const;
